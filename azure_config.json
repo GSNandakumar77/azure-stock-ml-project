@@ -1,0 +1,58 @@
+{
+  "azure": {
+    "subscription_id": "YOUR_SUBSCRIPTION_ID",
+    "resource_group": "rg-stock-analytics",
+    "location": "eastus"
+  },
+  "event_hubs": {
+    "namespace": "evhns-stock-stream",
+    "name": "stock-quotes",
+    "consumer_group": "databricks-consumer",
+    "connection_string_secret": "eventhub-connection-string"
+  },
+  "storage": {
+    "account_name": "stgstockanalytics",
+    "containers": {
+      "bronze": "bronze",
+      "silver": "silver",
+      "gold": "gold",
+      "checkpoints": "checkpoints"
+    },
+    "mount_points": {
+      "bronze": "/mnt/bronze",
+      "silver": "/mnt/silver",
+      "gold": "/mnt/gold",
+      "checkpoints": "/mnt/checkpoints"
+    }
+  },
+  "databricks": {
+    "workspace_name": "dbw-stock-analytics",
+    "workspace_url": "https://adb-XXXX.azuredatabricks.net",
+    "cluster_config": {
+      "runtime_version": "13.3.x-cpu-ml-scala2.12",
+      "node_type_id": "Standard_DS3_v2",
+      "num_workers": 2,
+      "autoscale": {
+        "min_workers": 2,
+        "max_workers": 8
+      },
+      "auto_termination_minutes": 30
+    }
+  },
+  "key_vault": {
+    "name": "kv-stock-analytics",
+    "secrets": {
+      "finnhub_api_key": "finnhub-api-key",
+      "eventhub_connection": "eventhub-connection-string",
+      "storage_key": "storage-account-key"
+    }
+  },
+  "ml_workspace": {
+    "name": "aml-stock-analytics",
+    "experiment_name": "stock-prediction"
+  },
+  "data_factory": {
+    "name": "adf-stock-pipeline",
+    "pipeline_name": "stock-etl-pipeline"
+  }
+}
